@@ -12,3 +12,9 @@ function greet(name, greeting = "שלום") {
 }
 console.log(greet("דנה")); // שלום דנה
 console.log(greet("דנה", "בוקר טוב")); // בוקר טוב דנה
+
+// א3. callback ופונקציית חץ
+const calculate = (a, b, operation) => operation(a, b);
+console.log(calculate(6, 3, (x, y) => x + y)); // 9
+console.log(calculate(6, 3, (x, y) => x - y)); // 3
+console.log(calculate(6, 3, (x, y) => x * y)); // 18
