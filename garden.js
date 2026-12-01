@@ -21,9 +21,16 @@ function progressBar(value, max, color) {
   </div>`;
 }
 
+// אתגר: הצמח משתנה לפי הגובה
+function plantEmoji(p) {
+  if (p.height < 33) return "🌱";
+  if (p.height < 66) return "🌿";
+  return p.emoji;
+}
+
 function plantCard(p) {
   return `<div style="border:1px solid #999;border-radius:12px;padding:12px;width:240px;margin:auto">
-    <div style="font-size:64px">${p.emoji}</div>
+    <div style="font-size:64px">${plantEmoji(p)}</div>
     <h3>${p.name}</h3>
     <div>📏 ${p.height} / ${p.goal} ס״מ</div>
     ${progressBar(p.height, p.goal, "green")}
@@ -114,7 +121,7 @@ function render() {
 }
 
 function startGame() {
-  plant = createPlant(Math.floor(Math.random() * 3) + 1);
+  plant = createPlant(roll(1, 3));
   log = "הצמח נזרע! בחרי איך לטפל בו";
   day = 1;
   render();
