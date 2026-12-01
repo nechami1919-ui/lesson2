@@ -78,6 +78,7 @@ function caterpillars(p) {
 
 // ד3. היום הבא
 function nextDay(careAction) {
+  if (getResult()) return;
   log = careAction(plant);
   if (plant.height < plant.goal) {
     const problem = Math.random() < 0.7 ? caterpillars : heatWave;
@@ -87,11 +88,23 @@ function nextDay(careAction) {
   render();
 }
 
+// ד4. סוף המשחק
+function getResult() {
+  if (plant.height >= plant.goal) return "grown";
+  if (plant.health <= 0) return "wilted";
+  return null;
+}
+
 function render() {
-  const title = `יום ${day}`;
-  const controls = `<button onclick="nextDay(water)">💧 השקיה</button>
+  const result = getResult();
+  let title = `יום ${day}`;
+  let controls = `<button onclick="nextDay(water)">💧 השקיה</button>
     <button onclick="nextDay(sun)">☀️ שמש</button>
     <button onclick="nextDay(fertilize)">🧪 דשן (${plant.fertilizer})</button>`;
+  if (result) {
+    title = result === "grown" ? "🌻 הצמח גדל! כל הכבוד" : "🥀 הצמח נבל";
+    controls = `<button onclick="startGame()">🔄 משחק חדש</button>`;
+  }
   document.body.innerHTML = `<div style="text-align:center;font-family:Arial">
     <h2>${title}</h2>
     ${plantCard(plant)}
