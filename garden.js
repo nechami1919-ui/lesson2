@@ -32,6 +32,50 @@ function plantCard(p) {
   </div>`;
 }
 
+// ד2. הטיפולים והבעיות
+const roll = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+function grow(p, amount) {
+  const before = p.height;
+  p.height = Math.min(p.height + amount, p.goal);
+  return p.height - before;
+}
+
+function water(p) {
+  const added = grow(p, roll(p.power - 3, p.power + 3));
+  return `💧 ${p.name}: השקיה, הצמח גבה ב-${added} ס״מ`;
+}
+
+function sun(p) {
+  if (Math.random() < 0.3) {
+    return `☁️ ${p.name}: ענן הסתיר את השמש, אין צמיחה`;
+  }
+  const added = grow(p, roll(p.power + 5, p.power * 2));
+  return `☀️ ${p.name}: יום שמשי, הצמח גבה ב-${added} ס״מ!`;
+}
+
+function fertilize(p, amount = 30) {
+  if (p.fertilizer === 0) {
+    return "🧪 נגמר הדשן";
+  }
+  p.fertilizer = Math.max(p.fertilizer - 1, 0);
+  const before = p.health;
+  p.health = Math.min(p.health + amount, p.maxHealth);
+  return `🧪 ${p.name}: דשן, הבריאות עלתה ב-${p.health - before}`;
+}
+
+function heatWave(p) {
+  const damage = roll(10, 18);
+  p.health = Math.max(p.health - damage, 0);
+  return `🔥 גל חום: ירדו ${damage} נקודות בריאות`;
+}
+
+function caterpillars(p) {
+  const damage = roll(12, 22);
+  p.health = Math.max(p.health - damage, 0);
+  return `🐛 זחלים אכלו מהעלים: ${damage} נקודות בריאות`;
+}
+
 function render() {
   document.body.innerHTML = `<div style="text-align:center;font-family:Arial">
     ${plantCard(plant)}
